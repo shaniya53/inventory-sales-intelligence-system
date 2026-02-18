@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Products</h2>
+<hr>
+
+<form method="POST" action="/add-product-ui" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="name" class="form-control" placeholder="Product Name" required>
+    </div>
+    <div class="col-md-4">
+        <input type="text" name="category" class="form-control" placeholder="Category" required>
+    </div>
+    <div class="col-md-3">
+        <input type="number" name="price" class="form-control" placeholder="Price" required>
+    </div>
+    <div class="col-md-1">
+        <button type="submit" class="btn btn-primary">Add</button>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.product_id }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.category }}</td>
+            <td>₹ {{ product.price }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

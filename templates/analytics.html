@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">Sales Analytics Dashboard</h2>
+<hr>
+
+<!-- Summary Cards -->
+<div class="row mb-4 text-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h5>Total Revenue</h5>
+                <h3 class="text-success">
+                    ₹ {{ monthly_revenue.values() | sum if monthly_revenue else 0 }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h5>Total Units Sold</h5>
+                <h3 class="text-primary">
+                    {{ product_sales.values() | sum if product_sales else 0 }}
+                </h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow p-3">
+            <h5 class="text-center">Monthly Revenue</h5>
+            <canvas id="revenueChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow p-3">
+            <h5 class="text-center">Product Sales Distribution</h5>
+            <canvas id="productChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Embed JSON Safely -->
+<script id="revenue-data" type="application/json">
+{{ (monthly_revenue or {}) | tojson }}
+</script>
+
+<script id="product-data" type="application/json">
+{{ (product_sales or {}) | tojson }}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const revenueData = JSON.parse(
+        document.getElementById("revenue-data").textContent
+    );
+
+    const productData = JSON.parse(
+        document.getElementById("product-data").textContent
+    );
+
+    if (Object.keys(revenueData).length > 0) {
+        new Chart(document.getElementById("revenueChart"), {
+            type: "bar",
+            data: {
+                labels: Object.keys(revenueData),
+                datasets: [{
+                    label: "Monthly Revenue",
+                    data: Object.values(revenueData),
+                    backgroundColor: "rgba(54, 162, 235, 0.7)"
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
+
+    if (Object.keys(productData).length > 0) {
+        new Chart(document.getElementById("productChart"), {
+            type: "pie",
+            data: {
+                labels: Object.keys(productData),
+                datasets: [{
+                    data: Object.values(productData),
+                    backgroundColor: [
+                        "#FF6384",
+                        "#36A2EB",
+                        "#FFCE56",
+                        "#4BC0C0",
+                        "#9966FF",
+                        "#FF9F40"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    }
+
+});
+</script>
+
+{% endblock %}

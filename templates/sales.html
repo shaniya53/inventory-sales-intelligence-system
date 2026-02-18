@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Sales Management</h2>
+<hr>
+
+<form method="POST" action="/create-sale-ui" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <select name="product_id" class="form-control" required>
+            <option value="">Select Product</option>
+            {% for product in products %}
+            <option value="{{ product.product_id }}">
+                {{ product.name }} (₹ {{ product.price }})
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <input type="number" name="quantity" class="form-control" placeholder="Quantity" min="1" required>
+    </div>
+
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-primary">Create Sale</button>
+    </div>
+</form>
+
+<h4>Sales History</h4>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sale in sales %}
+        <tr>
+            <td>{{ sale.sale_id }}</td>
+            <td>{{ sale.product.name }}</td>
+            <td>{{ sale.quantity }}</td>
+            <td>₹ {{ sale.total_price }}</td>
+            <td>{{ sale.date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

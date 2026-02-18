@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Dashboard</h2>
+        <hr>
+    </div>
+</div>
+
+<div class="row text-center">
+
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body">
+                <h5>Total Products</h5>
+                <h3>{{ total_products }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body">
+                <h5>Total Sales</h5>
+                <h3>{{ total_sales }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body">
+                <h5>Total Revenue</h5>
+                <h3>₹ {{ total_revenue }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

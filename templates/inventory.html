@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Inventory Management</h2>
+<hr>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Product</th>
+            <th>Current Quantity</th>
+            <th>Stock In</th>
+            <th>Stock Out</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in inventory %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+
+            <td>
+                <form method="POST" action="/stock-in-ui/{{ item.product_id }}">
+                    <input type="number" name="quantity" min="1" required>
+                    <button class="btn btn-success btn-sm">Add</button>
+                </form>
+            </td>
+
+            <td>
+                <form method="POST" action="/stock-out-ui/{{ item.product_id }}">
+                    <input type="number" name="quantity" min="1" required>
+                    <button class="btn btn-danger btn-sm">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
